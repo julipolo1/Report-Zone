@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Informe editorial y mapa de demanda para FloweeShop">
+  <title>FloweeShop · Informe editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="investment.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="refinements.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><img class="brand-logo brand-logo-invert" src="assets/logo-raizhub-horizontal.svg" alt="Raíz Hub Digital"><small id="clientName">Informe para FloweeShop</small></a>
+      <nav aria-label="Secciones del informe">
+        <p class="nav-label">Informe editorial</p>
+        <a class="nav-item active" href="#overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Resumen</a>
+        <a class="nav-item" href="#clusters"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5m2-1 3-4m-3 6 3 4"/></svg>Territorios</a>
+        <a class="nav-item" href="#history"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m6 16 4-5 4 3 5-7"/></svg>Histórico</a>
+        <a class="nav-item" href="#investment"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Inversión 2027</a>
+        <a class="nav-item" href="#opportunities"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6m-3-3h6"/></svg>Oportunidades</a>
+        <a class="nav-item" href="#seo-proposal"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 0 5 3 6-3 5 3v11l-5-3-6 3-5-3m5-8v11m6-14v11"/></svg>Propuesta SEO</a>
+        <a class="nav-item" href="#method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10h.01"/></svg>Metodología</a>
+      </nav>
+      <div class="controls">
+        <label>Filtrar intención<select id="intentFilter"><option value="all">Todas</option><option value="local">Local</option><option value="transactional">Transaccional</option><option value="occasion">Ocasión</option><option value="informational">Informacional</option></select></label>
+        <label>Buscar keyword<input id="keywordSearch" type="search" placeholder="Ej. rosas, Bogotá…"></label>
+        <button id="printButton">Exportar PDF</button>
+      </div>
+      <footer><span id="sourcePeriod"></span><br><span id="rowCountSide"></span> keywords analizadas</footer>
+    </aside>
+
+    <main>
+      <section id="overview" class="section hero">
+        <div class="eyebrow">01 · Resumen ejecutivo</div>
+        <h1>Demanda que se convierte en <em>decisiones editoriales.</em></h1>
+        <p class="lead">Un mapa de oportunidades para organizar páginas comerciales, contenidos y campañas alrededor de cómo las personas buscan flores.</p>
+        <div class="kpis">
+          <article><span id="totalKeywords">—</span><small>Keywords</small></article>
+          <article><span id="totalVolume">—</span><small>Búsquedas mensuales agregadas</small></article>
+          <article><span id="highIntent">—</span><small>Keywords de intención alta</small></article>
+          <article><span id="localDemand">—</span><small>Demanda local estimada</small></article>
+        </div>
+        <div class="insight-grid">
+          <article class="feature"><span>Hallazgo principal</span><h2>La demanda es local y transaccional.</h2><p>“Floristería”, “cerca de mí”, ciudades y entrega a domicilio concentran la oportunidad. En Shopify, la prioridad debe ser fortalecer colecciones, productos, navegación y contenido existente.</p></article>
+          <article class="feature secondary"><span>Decisión recomendada</span><h2>Construir clusters, no una lista de posts.</h2><p>Cada territorio debe conectar una página comercial, contenidos de apoyo, enlaces internos y una llamada a comprar o contactar.</p></article>
+        </div>
+      </section>
+
+      <section id="clusters" class="section">
+        <div class="section-head"><div><div class="eyebrow">02 · Territorios editoriales</div><h2>La demanda, organizada por <em>necesidad.</em></h2></div><p>Clasificación heurística inicial. Una keyword sólo pertenece al primer territorio coincidente para evitar duplicar el volumen.</p></div>
+        <div id="clusterGrid" class="cluster-grid"></div>
+        <div class="explainer-grid"><article class="word-cloud-card"><div class="chart-toolbar"><div><small>Mapa interactivo</small><strong>Nube de búsquedas por intención</strong></div><div id="cloudFilters" class="cloud-filters"></div></div><div id="wordCloud" class="word-cloud" aria-label="Nube interactiva de palabras clave"></div><p>Selecciona una intención para ver cómo cambia el lenguaje utilizado por las personas.</p></article><article class="dictionary-card"><small>Diccionario para el equipo</small><h3>Cómo leer este informe</h3><dl><dt>Keyword</dt><dd>La frase que una persona escribe en Google.</dd><dt>Intención</dt><dd>Lo que probablemente quiere resolver: informarse, encontrar una tienda o comprar.</dd><dt>Volumen</dt><dd>Estimación de cuántas búsquedas recibe una frase al mes.</dd><dt>SEO</dt><dd>Mejoras para que Google comprenda y muestre mejor la tienda sin pagar por cada clic.</dd><dt>Metaetiqueta</dt><dd>Título y descripción que ayudan a explicar cada página en Google.</dd><dt>Conversión</dt><dd>Una acción de valor, como comprar, agregar al carrito o contactar.</dd></dl></article></div>
+      </section>
+
+      <section id="history" class="section">
+        <div class="section-head"><div><div class="eyebrow">03 · Comportamiento histórico</div><h2>La demanda tiene <em>ritmo propio.</em></h2></div><p>Volumen agregado mensual de las keywords del estudio. Es un índice de demanda para comparar meses, no tráfico real del sitio.</p></div>
+        <div class="history-summary"><article><small>Pico observado</small><strong id="peakMonth">—</strong><span id="peakValue">—</span></article><article><small>Segundo pico</small><strong id="secondPeakMonth">—</strong><span id="secondPeakValue">—</span></article><article><small>Variación 2026 vs. 2025</small><strong id="annualChange">—</strong><span>Enero–noviembre comparable</span></article></div>
+        <div class="chart-card"><div class="chart-toolbar"><div><small>Demanda mensual agregada</small><strong>Comparativo histórico</strong></div><div class="chart-legend"><span><i class="dot y2025"></i>2025</span><span><i class="dot y2026"></i>2026</span></div></div><div id="historyChart" class="line-chart"></div></div>
+        <p class="chart-note">Los picos de septiembre y octubre de 2025 son excepcionalmente altos. El plan 2027 usa el promedio de los años disponibles para moderar anomalías.</p>
+      </section>
+
+      <section id="investment" class="section">
+        <div class="section-head"><div><div class="eyebrow">04 · Escenario de inversión 2027</div><h2>COP 30 millones con <em>estacionalidad.</em></h2></div><p>Google Ads sigue la demanda de búsqueda. Meta conserva una base estable y refuerza los meses de mayor intención.</p></div>
+        <div class="december-projection"><div><span>Proyección · 22–31 diciembre 2026</span><strong id="decemberBudget">—</strong><small>Presupuesto adicional; no está incluido en los COP 30 millones de 2027.</small></div><p><b>¿Cómo se calcula?</b> Se toma la recomendación mensual de diciembre y se proyectan únicamente 10 de sus 31 días. Es una referencia para mantener presencia durante Navidad y cierre de año; debe ajustarse a inventario y capacidad de entrega.</p></div>
+        <div class="budget-kpis"><article><span>Google Ads</span><strong id="googleBudget">—</strong><small>70% del presupuesto</small></article><article><span>Meta Ads</span><strong id="metaBudget">—</strong><small>30% del presupuesto</small></article><article class="total"><span>Inversión total</span><strong id="totalBudget">—</strong><small>Plan anual 2027</small></article></div>
+        <div class="chart-card investment-chart-card"><div class="chart-toolbar"><div><small>Distribución mensual</small><strong>Plan de medios 2027</strong></div><div class="chart-legend channel-legend"><span><i class="channel-key google-key"><img src="assets/google-ads.svg" alt=""></i><b>Google Ads</b><small>Azul · intención de búsqueda</small></span><span><i class="channel-key meta-key"><img src="assets/meta.svg" alt=""></i><b>Meta Ads</b><small>Magenta · generación de demanda</small></span></div></div><div class="budget-plot"><div class="grid-lines"><i></i><i></i><i></i><i></i></div><div id="budgetChart" class="budget-chart"></div></div></div>
+        <div class="table-card budget-table"><div class="table-wrap"><table><thead><tr><th>Mes</th><th>Índice estacional</th><th>Google Ads</th><th>Meta Ads</th><th>Total</th><th>Foco recomendado</th></tr></thead><tbody id="budgetTable"></tbody><tfoot><tr><th>Total 2027</th><th>100%</th><th id="googleTotalCell"></th><th id="metaTotalCell"></th><th id="grandTotalCell"></th><th></th></tr></tfoot></table></div></div>
+        <div class="investment-notes"><p><b>Google Ads.</b> Distribución proporcional a la estacionalidad promedio para capturar intención activa.</p><p><b>Meta.</b> 60% como presencia uniforme y 40% según estacionalidad, evitando desaparecer en meses valle.</p><p><b>Control.</b> Revisión trimestral; mover hasta ±15% según ROAS, inventario y fechas comerciales.</p></div>
+      </section>
+
+      <section id="opportunities" class="section">
+        <div class="section-head"><div><div class="eyebrow">05 · Oportunidades</div><h2>Qué merece atención <em>primero.</em></h2></div><p>Ranking que combina volumen, intención comercial, tendencia y valor publicitario. Sirve como priorización editorial, no como promesa de posicionamiento.</p></div>
+        <div class="table-card">
+          <div class="table-meta"><strong id="visibleCount">—</strong><span>resultados visibles</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Keyword</th><th>Intención</th><th>Volumen</th><th>YoY</th><th>Competencia</th><th>Prioridad</th><th>Activo recomendado</th></tr></thead><tbody id="keywordTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="seo-proposal" class="section seo-proposal-section">
+        <div class="proposal-section-label">Servicio adicional · sujeto a cotización</div>
+        <div class="section-head"><div><div class="eyebrow">06 · Propuesta SEO</div><h2>De los datos a la <em>implementación.</em></h2></div><p>Este bloque presenta una propuesta de trabajo SEO independiente. Su ejecución no forma parte del informe de demanda y requiere definición de alcance, inventario y cotización.</p></div>
+        <div class="roadmap">
+          <article><b>01</b><span>Base Shopify</span><h3>Colecciones y navegación</h3><p>Mapear la demanda a colecciones, productos y menús existentes. Corregir nombres, títulos, encabezados y rutas sin crear páginas independientes adicionales.</p><small>Semanas 1–3</small></article>
+          <article><b>02</b><span>SEO comercial</span><h3>Optimización on-page</h3><p>Mejorar textos de colección, fichas de producto, metadatos, datos estructurados y enlaces internos entre ocasiones y productos.</p><small>Semanas 4–7</small></article>
+          <article><b>03</b><span>Autoridad temática</span><h3>Contenido de apoyo</h3><p>Publicar guías sobre ocasiones, elección y cuidado de flores que conduzcan hacia las colecciones relevantes de Shopify.</p><small>Semanas 8–12</small></article>
+          <article><b>04</b><span>Medición y CRO</span><h3>Optimizar conversión</h3><p>Medir Search Console, GA4 y Shopify; mejorar búsqueda interna, navegación, carrito, velocidad y rendimiento de las campañas.</p><small>Mensual</small></article>
+        </div>
+        <aside class="proposal-callout"><div><span>Implementación alterna</span><h3>La ejecución requiere una propuesta SEO específica.</h3><p>La auditoría del catálogo, la actualización de imágenes, la optimización de productos y colecciones y la configuración para Google Merchant Center constituyen una fase independiente y cotizable.</p></div><a href="propuesta-seo-shopify.html">Ver propuesta SEO Shopify →</a></aside>
+      </section>
+
+      <section id="method" class="section method">
+        <div class="eyebrow">07 · Metodología y límites</div>
+        <h2>Una base sólida, con <em>supuestos visibles.</em></h2>
+        <div class="method-grid"><p><b>Fuente.</b> Research realizado por Raíz Hub Digital en el Planificador de Palabras Clave de Google Ads. Los volúmenes son estimaciones de la plataforma y pueden contener variantes semánticas o duplicadas.</p><p><b>Clasificación.</b> Reglas lingüísticas transparentes en el código. Deben validarse contra catálogo, cobertura y objetivos del negocio.</p><p><b>Siguiente capa.</b> Search Console, GA4, ventas, margen y URLs actuales permitirán convertir prioridad de búsqueda en prioridad de negocio.</p></div>
+      </section>
+      <footer class="page-footer"><span>Raíz Hub Digital × FloweeShop</span><span>Informe editorial · <span id="reportDate"></span></span></footer>
+    </main>
+  </div>
+  <script src="config.js"></script>
+  <script src="data/keywords.js"></script>
+  <script src="data/history.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
